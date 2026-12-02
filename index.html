@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1420" />
+  <meta name="description" content="Blaine County Sheriff's Office Headquarters Portal" />
+  <title>BCSO | Headquarters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="BCSO Headquarters home">
+        <div class="brand-mark"><span>BC</span><small>SO</small></div>
+        <div class="brand-copy"><strong>BLAINE COUNTY</strong><span>SHERIFF'S OFFICE</span></div>
+      </a>
+      <div class="side-caption">HEADQUARTERS</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-page="roster"><span class="nav-icon">▤</span>Department Roster</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▧</span>Reports</button>
+        <button class="nav-item" data-page="uniforms"><span class="nav-icon">▣</span>Uniform Catalog</button>
+        <div class="side-caption nav-section-caption">DEPARTMENT RESOURCES</div>
+        <button class="nav-item" data-page="sop"><span class="nav-icon">☷</span>Standard Operating Procedures</button>
+        <button class="nav-item" data-page="ethics"><span class="nav-icon">◇</span>Code of Ethics</button>
+        <button class="nav-item" data-page="permissions"><span class="nav-icon">⚙</span>Rank &amp; Permissions</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-indicator"><span class="status-dot"></span><div><strong>PORTAL STATUS</strong><small>Foundation build</small></div></div>
+        <div class="sidebar-version">BCSO HEADQUARTERS <span>v0.1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>BCSO</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-right"><span class="topbar-label">DEPARTMENT PORTAL</span><span class="topbar-divider"></span><div class="avatar">BC</div></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div class="hero-content">
+              <div class="eyebrow"><span></span> DEPARTMENT HEADQUARTERS</div>
+              <h1>ONE DEPARTMENT.<br><em>ONE STANDARD.</em></h1>
+              <p>Welcome to the Blaine County Sheriff's Office headquarters portal. Your central location for department information, resources, and operations.</p>
+              <button class="primary-button" data-goto="roster">VIEW DEPARTMENT ROSTER <span>↗</span></button>
+            </div>
+            <div class="hero-seal" aria-hidden="true"><div class="seal-ring"><span class="seal-top">BLAINE COUNTY</span><div class="seal-center">★<b>BC</b>★</div><span class="seal-bottom">SHERIFF</span></div></div>
+            <div class="hero-watermark">BCSO</div>
+          </div>
+          <div class="section-heading"><div><span class="eyebrow dark">QUICK ACCESS</span><h2>Department Resources</h2></div><span class="section-note">SELECT A RESOURCE TO GET STARTED</span></div>
+          <div class="resource-grid">
+            <button class="resource-card" data-goto="roster"><span class="card-icon">▤</span><span class="card-arrow">↗</span><strong>Department Roster</strong><small>View department personnel, callsigns, ranks, and assignments.</small><span class="card-link">OPEN ROSTER</span></button>
+            <button class="resource-card" data-goto="reports"><span class="card-icon">▧</span><span class="card-arrow">↗</span><strong>Reports</strong><small>Access the department report center and submission resources.</small><span class="card-link">OPEN REPORT CENTER</span></button>
+            <button class="resource-card" data-goto="uniforms"><span class="card-icon">▣</span><span class="card-arrow">↗</span><strong>Uniform Catalog</strong><small>Review approved department uniforms and equipment standards.</small><span class="card-link">VIEW UNIFORMS</span></button>
+            <button class="resource-card" data-goto="sop"><span class="card-icon">☷</span><span class="card-arrow">↗</span><strong>Standard Operating Procedures</strong><small>Reference department policies, procedures, and guidance.</small><span class="card-link">READ SOP</span></button>
+            <button class="resource-card" data-goto="ethics"><span class="card-icon">◇</span><span class="card-arrow">↗</span><strong>Code of Ethics</strong><small>Read the standards and principles expected of every member.</small><span class="card-link">READ CODE</span></button>
+            <button class="resource-card" data-goto="permissions"><span class="card-icon">⚙</span><span class="card-arrow">↗</span><strong>Rank &amp; Permissions</strong><small>Explore the framework for rank-based access and authority.</small><span class="card-link">VIEW FRAMEWORK</span></button>
+          </div>
+          <div class="notice"><span class="notice-icon">i</span><div><strong>FOUNDATION BUILD</strong><p>This is the initial portal structure. Report categories, official policy documents, uniform entries, and rank-specific permissions will be configured as department information is provided.</p></div></div>
+        </section>
+
+        <section class="page" id="page-roster">
+          <div class="page-title-row"><div><div class="eyebrow dark">PERSONNEL DIRECTORY</div><h1>Department Roster</h1><p class="page-intro">A centralized directory for BCSO personnel, callsigns, ranks, and assignments.</p></div><span class="pill neutral">ROSTER FRAMEWORK</span></div>
+          <div class="toolbar"><div class="searchbox"><span>⌕</span><input id="rosterSearch" type="search" placeholder="Search name, callsign, or rank..." /></div><select id="rankFilter"><option value="">All ranks</option></select><span class="result-count" id="rosterCount">0 personnel</span></div>
+          <div class="table-card"><div class="empty-state"><div class="empty-icon">▤</div><h3>Roster is ready for personnel</h3><p>Member records will appear here once the roster fields and source of truth are established.</p><div class="field-preview"><span>CALLSIGN</span><span>NAME</span><span>DEPARTMENT RANK</span><span>ASSIGNMENT</span><span>STATUS</span></div></div></div>
+          <p class="helper-text">No personnel have been added to this directory yet. This page currently displays the planned roster structure only.</p>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-title-row"><div><div class="eyebrow dark">DOCUMENTATION CENTER</div><h1>Reports</h1><p class="page-intro">Department reporting resources and report submission framework.</p></div><span class="pill neutral">CATEGORIES PENDING</span></div>
+          <div class="report-banner"><div><div class="eyebrow">REPORT CENTER</div><h2>Accurate records.<br><em>Accountable service.</em></h2><p>Choose the appropriate report type once department reporting categories and required fields have been approved.</p></div><div class="report-symbol">▧</div></div>
+          <div class="section-heading compact"><div><span class="eyebrow dark">REPORTING WORKFLOW</span><h2>Submission Categories</h2></div></div>
+          <div class="placeholder-grid"><div class="placeholder-card"><span>01</span><strong>Report types will be added here</strong><p>Send the list of report types and we'll build the matching forms and fields.</p></div><div class="placeholder-card"><span>02</span><strong>Review and submission</strong><p>We will define who can submit, review, return, and access each report.</p></div><div class="placeholder-card"><span>03</span><strong>Records and tracking</strong><p>We will establish report numbering, status tracking, and search options.</p></div></div>
+        </section>
+
+        <section class="page" id="page-uniforms">
+          <div class="page-title-row"><div><div class="eyebrow dark">APPEARANCE &amp; EQUIPMENT</div><h1>Uniform Catalog</h1><p class="page-intro">Reference approved department uniforms, assignment-specific attire, and equipment standards.</p></div><span class="pill neutral">CATALOG PENDING</span></div>
+          <div class="catalog-feature"><div class="catalog-art"><div class="uniform-silhouette">✦</div><span>BCSO</span></div><div class="catalog-copy"><div class="eyebrow dark">UNIFORM REFERENCE</div><h2>Professional appearance.<br>Consistent standards.</h2><p>The catalog will organize uniforms by approved category, assignment, and any applicable authorization requirements.</p><div class="tag-row"><span>Uniform categories</span><span>Component details</span><span>Authorization notes</span></div></div></div>
+          <div class="section-heading compact"><div><span class="eyebrow dark">CATALOG STRUCTURE</span><h2>Uniform Categories</h2></div></div>
+          <div class="empty-panel"><span class="large-muted-icon">▣</span><strong>No uniform entries yet</strong><p>Uniform names, screenshots, clothing components, and assignment restrictions can be added when supplied.</p></div>
+        </section>
+
+        <section class="page" id="page-sop">
+          <div class="page-title-row"><div><div class="eyebrow dark">DEPARTMENT POLICY</div><h1>Standard Operating Procedures</h1><p class="page-intro">The official location for department procedures, expectations, and operational guidance.</p></div><span class="pill neutral">DOCUMENT PENDING</span></div>
+          <div class="document-panel"><div class="document-icon">☷</div><div><div class="eyebrow dark">OFFICIAL REFERENCE</div><h2>BCSO Standard Operating Procedures</h2><p>The SOP viewer is ready. The current approved SOP has not yet been added to this portal.</p><span class="doc-meta">AWAITING OFFICIAL DOCUMENT</span></div></div>
+          <div class="notice"><span class="notice-icon">i</span><div><strong>POLICY CONTROL</strong><p>Only the approved department version should be published here. Revision dates and document version history can be displayed alongside the document.</p></div></div>
+        </section>
+
+        <section class="page" id="page-ethics">
+          <div class="page-title-row"><div><div class="eyebrow dark">PROFESSIONAL STANDARDS</div><h1>Code of Ethics</h1><p class="page-intro">The principles and conduct standards expected of BCSO members.</p></div><span class="pill neutral">DOCUMENT PENDING</span></div>
+          <div class="ethics-hero"><div class="ethics-mark">★</div><div class="eyebrow">THE STANDARD WE UPHOLD</div><h2>Integrity. Service.<br><em>Accountability.</em></h2><p>The official Code of Ethics will be published here for department-wide reference.</p></div>
+          <div class="empty-panel"><strong>Official Code of Ethics not yet added</strong><p>Send the department's approved wording and it will be formatted into a dedicated, readable policy page.</p></div>
+        </section>
+
+        <section class="page" id="page-permissions">
+          <div class="page-title-row"><div><div class="eyebrow dark">ACCESS CONTROL FRAMEWORK</div><h1>Rank &amp; Permissions</h1><p class="page-intro">A foundation for defining what members can view, submit, review, and manage.</p></div><span class="pill neutral">PLANNING FRAMEWORK</span></div>
+          <div class="notice"><span class="notice-icon">!</span><div><strong>PERMISSIONS NOT ENFORCED YET</strong><p>This page is informational only. No rank-based restrictions or protected data access have been activated in this foundation build.</p></div></div>
+          <div class="section-heading compact"><div><span class="eyebrow dark">FUTURE CONFIGURATION</span><h2>Permission Areas</h2></div></div>
+          <div class="permission-grid"><div class="permission-card"><span>01</span><strong>Roster access</strong><p>View personnel, update records, manage assignments.</p><label>TO BE DEFINED</label></div><div class="permission-card"><span>02</span><strong>Report access</strong><p>Create, view, review, return, and manage submissions.</p><label>TO BE DEFINED</label></div><div class="permission-card"><span>03</span><strong>Uniform access</strong><p>View catalog entries and manage approved standards.</p><label>TO BE DEFINED</label></div><div class="permission-card"><span>04</span><strong>Policy access</strong><p>View policy documents and manage official revisions.</p><label>TO BE DEFINED</label></div><div class="permission-card"><span>05</span><strong>Administration</strong><p>Manage portal settings, users, and configuration.</p><label>TO BE DEFINED</label></div><div class="permission-card"><span>06</span><strong>Audit &amp; oversight</strong><p>Review administrative actions and access history.</p><label>TO BE DEFINED</label></div></div>
+          <div class="section-heading compact"><div><span class="eyebrow dark">DESIGN PRINCIPLE</span><h2>Configurable by department rank</h2></div></div><p class="body-copy">The permission system will be built around configurable roles and individual capabilities, so the department can decide which ranks receive access to each feature without redesigning the site.</p>
+        </section>
+      </div>
+      <footer class="footer"><span>© BLAINE COUNTY SHERIFF'S OFFICE</span><span>HEADQUARTERS PORTAL <b>•</b> FOUNDATION BUILD</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
