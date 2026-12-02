@@ -87,12 +87,17 @@
     ];
     setPage(kind,title,"Complete all required fields. The report is saved locally and can be reviewed in My Reports.",'<form class="form-panel local-report" data-report="'+kind+'"><div class="form-grid">'+fields.join("")+'</div><div class="form-actions">'+btn("Clear Form","secondary-button","reset")+btn("Submit Report")+'</div><p class="form-note">Local prototype only — this report will not be sent to command staff.</p></form>'+notice);
   }
+  function renderReportsLanding(){
+    const recent=db.reports.slice(-5).reverse().map(x=>'<tr><td>'+esc(x.number)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.status)+'</td><td>'+esc(x.created)+'</td></tr>').join("");
+    const p=page("reports");if(!p)return;
+    p.innerHTML='<div class="page-title-row"><div><div class="eyebrow dark">DOCUMENTATION CENTER</div><h1>Reports</h1><p class="page-intro">Create, review, and track department reports.</p></div></div><div class="module-grid"><button class="module-card" data-goto="create-report"><span>01</span><strong>Create a Report</strong><small>Start a supervisor general or weapon discharge report.</small></button><button class="module-card" data-goto="my-reports"><span>02</span><strong>My Reports</strong><small>Review reports submitted from this browser.</small></button><button class="module-card" data-goto="report-search"><span>03</span><strong>Search Reports</strong><small>Filter and review report records.</small></button></div><div class="section-heading compact"><div><span class="eyebrow dark">RECENT ACTIVITY</span><h2>Recently Submitted</h2></div></div>'+table(["REPORT ID","TITLE","STATUS","CREATED"],recent,"No reports have been submitted yet.")+notice;
+  }
   function renderAll(){
-    renderRoster();renderMyReports();renderReportSearch();renderApplications();renderFeedback();renderDiscipline();renderSubRosters();renderReported();renderPurged();renderStatistics();renderUniforms();renderDocument("sop");renderDocument("ethics");renderPermissions();renderCreateReport();renderSpecialReport("supervisor-report");renderSpecialReport("weapon-discharge");
+    renderReportsLanding();renderRoster();renderMyReports();renderReportSearch();renderApplications();renderFeedback();renderDiscipline();renderSubRosters();renderReported();renderPurged();renderStatistics();renderUniforms();renderDocument("sop");renderDocument("ethics");renderPermissions();renderCreateReport();renderSpecialReport("supervisor-report");renderSpecialReport("weapon-discharge");
   }
   function refreshCurrent(){
     const id=location.hash.slice(1)||"home";
-    const map={"roster":renderRoster,"my-reports":renderMyReports,"report-search":renderReportSearch,"applications":renderApplications,"suggestions":renderFeedback,"strikes":renderDiscipline,"rosters":renderSubRosters,"reported-deputies":renderReported,"purged":renderPurged,"statistics":renderStatistics,"uniforms":renderUniforms,"sop":()=>renderDocument("sop"),"ethics":()=>renderDocument("ethics"),"permissions":renderPermissions,"create-report":renderCreateReport,"supervisor-report":()=>renderSpecialReport("supervisor-report"),"weapon-discharge":()=>renderSpecialReport("weapon-discharge")};
+    const map={"reports":renderReportsLanding,"roster":renderRoster,"my-reports":renderMyReports,"report-search":renderReportSearch,"applications":renderApplications,"suggestions":renderFeedback,"strikes":renderDiscipline,"rosters":renderSubRosters,"reported-deputies":renderReported,"purged":renderPurged,"statistics":renderStatistics,"uniforms":renderUniforms,"sop":()=>renderDocument("sop"),"ethics":()=>renderDocument("ethics"),"permissions":renderPermissions,"create-report":renderCreateReport,"supervisor-report":()=>renderSpecialReport("supervisor-report"),"weapon-discharge":()=>renderSpecialReport("weapon-discharge")};
     if(map[id])map[id]();
   }
   document.addEventListener("submit",e=>{
